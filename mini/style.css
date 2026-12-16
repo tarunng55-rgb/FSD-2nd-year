@@ -1,0 +1,31 @@
+
+body {
+    font-family: Arial;
+    background-color: lightblue;
+    text-align: center;
+}
+
+h1 {
+    color: darkblue;
+}
+
+input {
+    padding: 10px;
+    margin: 5px;
+}
+
+button {
+    padding: 10px;
+    background-color: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.book {
+    background-color: white;
+    padding: 15px;
+    margin: 10px auto;
+    width: 300px;
+    border: 1px solid black;
+}

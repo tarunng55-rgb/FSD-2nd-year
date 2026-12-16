@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Window Event</title>
+</head>
+<body>
+
+    <button onclick="openwindow()">Open New Window</button>
+    <button onclick="closewindow()">Close Window</button>
+
+    <p id="result">Press a key or click anywhere.</p>
+
+    <script>
+        function showEvent(eventName) {
+            document.getElementById("result").innerText = "Event: " + eventName;
+        }
+
+        function openwindow() {
+            window.open(
+                "https://leetcode.com/problemset/",
+                "_blank",
+                "width=500,height=500"
+            );
+        }
+        function closewindow(){
+            window.close();
+        }
+
+        window.onkeydown = function () {
+            showEvent("keydown");
+        };
+
+        window.onkeyup = function () {
+            showEvent("keyup");
+        };
+
+        window.onclick = function () {
+            showEvent("click");
+        };
+        
+    </script>
+
+</body>
+</html>

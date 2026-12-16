@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Library Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Student Library Management System</h1>
+
+    <h2>Add Book</h2>
+
+    <input type="text" id="title" placeholder="Book Title">
+    <input type="text" id="author" placeholder="Author">
+    <input type="text" id="category" placeholder="Category">
+
+    <button onclick="addBook()">Add Book</button>
+
+    <h2>Book List</h2>
+
+    <div id="books"></div>
+
+    <script>
+        async function loadBooks() {
+            let response = await fetch('/books');
+            let books = await response.json();
+
+            document.getElementById('books').innerHTML = '';
+
+            books.forEach(book => {
+                document.getElementById('books').innerHTML += `
+                    <div class="book">
+                        <h3>${book.title}</h3>
+                        <p>ID: ${book.id}</p>
+                        <p>Author: ${book.author}</p>
+                        <p>Category: ${book.category}</p>
+                        <button onclick="updateBook(${book.id})">Update</button>
+                        <button onclick="deleteBook(${book.id})">Delete</button>
+                    </div>
+                `;
+            });
+        }
+
+        async function addBook() {
+            let book = {
+                title: document.getElementById('title').value,
+                author: document.getElementById('author').value,
+                category: document.getElementById('category').value
+            };
+
+            await fetch('/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(book)
+            });
+
+            loadBooks();
+        }
+
+        async function updateBook(id) {
+            let title = prompt('Enter New Title');
+            let author = prompt('Enter New Author');
+            let category = prompt('Enter New Category');
+
+            if (!title || !author || !category) return;
+
+            await fetch('/update/' + id, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ title, author, category })
+            });
+
+            loadBooks();
+        }
+
+        async function deleteBook(id) {
+            await fetch('/delete/' + id, {
+                method: 'DELETE'
+            });
+
+            loadBooks();
+        }
+
+        loadBooks();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student information</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#080808;
+    color:#fff;
+    padding:40px;
+}
+
+.container{
+    width:90%;
+    max-width:1500px;
+    margin:auto;
+}
+
+.header{
+    background:linear-gradient(135deg,#000,#2b0000,#16001f);
+    color:#fff;
+    padding:30px;
+    text-align:center;
+    font-size:30px;
+    font-weight:bold;
+    border:1px solid #a00000;
+    border-radius:12px;
+    box-shadow:0 0 20px #7a0000;
+}
+
+.form-container,.records{
+    background:#111;
+    padding:30px;
+    margin-top:25px;
+    border:1px solid #4a0000;
+    border-radius:12px;
+    box-shadow:0 0 15px rgba(150,0,0,.3);
+}
+
+h2{
+    color:#e00000;
+    margin-bottom:20px;
+    border-left:4px solid #e00000;
+    padding-left:10px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.input-box{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:7px;
+    color:#ccc;
+}
+
+input,select{
+    background:#080808;
+    color:white;
+    padding:12px;
+    border:1px solid #550000;
+    border-radius:6px;
+    font-size:16px;
+}
+
+input:focus,select:focus{
+    outline:none;
+    border-color:#e00000;
+    box-shadow:0 0 10px #a00000;
+}
+
+.buttons{
+    margin-top:25px;
+}
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:6px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.add-btn{
+    background:linear-gradient(135deg,#b00000,#500000);
+    color:white;
+}
+
+.clear-btn{
+    background:#222;
+    color:#ddd;
+    margin-left:10px;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #b00000;
+}
+
+.search-box{
+    width:100%;
+    background:#080808;
+    color:white;
+    padding:12px;
+    margin-bottom:20px;
+    border:1px solid #550000;
+    border-radius:6px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#240000;
+    color:#ff4444;
+}
+
+th,td{
+    padding:14px;
+    border:1px solid #333;
+    text-align:center;
+}
+
+td{
+    color:#ddd;
+}
+
+tr:nth-child(even){
+    background:#151515;
+}
+
+tr:nth-child(odd){
+    background:#0c0c0c;
+}
+
+tr:hover{
+    background:#260000;
+}
+
+.delete-btn{
+    background:#7a0000;
+    color:white;
+}
+
+@media(max-width:600px){
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    body{
+        padding:15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Student Management</h1>
+            <p>Manage student information easily</p>
+        </div>
+    </div>
+
+    <div class="card">
+
+        <h2>Add Student</h2>
+
+        <div class="form-grid">
+
+            <div class="input-box">
+                <label>Roll Number</label>
+                <input type="number" id="roll">
+            </div>
+
+            <div class="input-box">
+                <label>Student Name</label>
+                <input type="text" id="name">
+            </div>
+
+            <div class="input-box">
+                <label>Class</label>
+                <input type="text" id="studentClass">
+            </div>
+
+            <div class="input-box">
+                <label>Section</label>
+                <select id="section">
+                    <option value="">Select Section</option>
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                </select>
+            </div>
+
+            <div class="input-box">
+                <label>Email</label>
+                <input type="email" id="email">
+            </div>
+
+            <div class="input-box">
+                <label>Phone</label>
+                <input type="text" id="phone">
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button class="add-btn" onclick="addStudent()">Add Student</button>
+            <button class="clear-btn" onclick="clearForm()">Clear</button>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Student Records</h2>
+
+        <input
+            type="text"
+            id="search"
+            placeholder="Search students..."
+            onkeyup="searchStudent()"
+        >
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Roll No.</th>
+                    <th>Name</th>
+                    <th>Class</th>
+                    <th>Section</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+function addStudent(){
+
+    let roll=document.getElementById("roll").value;
+    let name=document.getElementById("name").value;
+    let studentClass=document.getElementById("studentClass").value;
+    let section=document.getElementById("section").value;
+    let email=document.getElementById("email").value;
+    let phone=document.getElementById("phone").value;
+
+    if(roll=="" || name=="" || studentClass=="" || section=="" || email=="" || phone==""){
+        alert("Please fill all fields");
+        return;
+    }
+
+    let table=document.getElementById("studentTable");
+
+    let row=table.insertRow();
+
+    row.insertCell(0).innerHTML=roll;
+    row.insertCell(1).innerHTML=name;
+    row.insertCell(2).innerHTML=studentClass;
+    row.insertCell(3).innerHTML=section;
+    row.insertCell(4).innerHTML=email;
+    row.insertCell(5).innerHTML=phone;
+
+    row.insertCell(6).innerHTML=
+    `<button class="delete-btn" onclick="deleteStudent(this)">Delete</button>`;
+
+    clearForm();
+}
+
+function deleteStudent(button){
+    button.parentElement.parentElement.remove();
+}
+
+function clearForm(){
+    document.getElementById("roll").value="";
+    document.getElementById("name").value="";
+    document.getElementById("studentClass").value="";
+    document.getElementById("section").value="";
+    document.getElementById("email").value="";
+    document.getElementById("phone").value="";
+}
+
+function searchStudent(){
+
+    let search=document.getElementById("search").value.toLowerCase();
+
+    let rows=document.querySelectorAll("#studentTable tr");
+
+    rows.forEach(function(row){
+
+        if(row.innerText.toLowerCase().includes(search))
+            row.style.display="";
+        else
+            row.style.display="none";
+
+    });
+}
+
+</script>
+
+</body>
+</html>
